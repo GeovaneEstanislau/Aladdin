@@ -32,7 +32,7 @@ impl TerminalApp {
     pub fn init_defaults(&mut self) {
         self.push_line("Jinn OS Terminal v0.0.3 (Ring 0 / Ring 3)", COLOR_CYAN);
         self.push_line("Digite 'help' para comandos ou clique com o mouse.", COLOR_TEXT_MUTED);
-        self.push_line("Comandos: spawn, ps, uptime, ls, cat, reboot", 0x0060_A5FA);
+        // TODO(ring3-cmds): ps, ls, cat, exit
     }
 
     pub fn push_line(&mut self, text: &str, color: u32) {
