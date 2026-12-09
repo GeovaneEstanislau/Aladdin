@@ -82,12 +82,11 @@ struct AlignedSpan([u8; 256 * 4]);
 /// Retorna o backend SIMD ativo no compositor (`avx2`, `sse2` ou `scalar`).
 #[inline]
 pub fn simd_backend_name() -> &'static str {
-    #[cfg(all(feature = "simd", target_arch = "x86_64", target_feature = "avx2"))]
+    #[cfg(all(feature = "simd", target_arch = "x86_64"))]
     {
-        return "avx2";
-    }
-    #[cfg(all(feature = "simd", target_arch = "x86_64", target_feature = "sse2"))]
-    {
+        if jhcs_backend_simd::ops::detect_avx2_fma().0 {
+            return "avx2";
+        }
         return "sse2";
     }
     #[allow(unreachable_code)]
