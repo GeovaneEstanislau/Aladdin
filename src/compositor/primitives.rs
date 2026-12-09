@@ -410,9 +410,7 @@ pub fn fill_rounded_rect_alpha(
         let end_x = (x + width.saturating_sub(cut)).min(screen_w);
         if start_x < end_x {
             let row_start = cur_y * screen_w;
-            for px in start_x..end_x {
-                buf[row_start + px] = alpha_blend(buf[row_start + px], color, alpha);
-            }
+            blend_span_simd(&mut buf[row_start + start_x..row_start + end_x], color, alpha);
         }
     }
 }
@@ -570,9 +568,7 @@ pub fn fill_rounded_top_alpha(
         let end_x = (x + width.saturating_sub(cut)).min(screen_w);
         if start_x < end_x {
             let row_start = cur_y * screen_w;
-            for px in start_x..end_x {
-                buf[row_start + px] = alpha_blend(buf[row_start + px], color, alpha);
-            }
+            blend_span_simd(&mut buf[row_start + start_x..row_start + end_x], color, alpha);
         }
     }
 }

@@ -9,6 +9,10 @@ license = "MIT OR Apache-2.0"
 [features]
 default = []
 std = []
+simd = ["dep:jhcs-backend-simd"]
+
+[dependencies]
+jhcs-backend-simd = { path = "../jhcs-rs/crates/jhcs-backend-simd", default-features = false, optional = true }
 
 [profile.dev]
 panic = "abort"
